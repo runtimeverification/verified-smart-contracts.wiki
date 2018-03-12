@@ -1,42 +1,42 @@
 Casper
-- [ ] first meeting
-- [ ] read articles & youtube videos
-- [ ] read yoichi's proofs
-- [ ] read viper code
-- [ ] extract viper level spec
+- [ ] first meeting: Tue 3pm CST
+- [ ] read casper protocol: all: Mar 13
+- [ ] read yoichi's proofs: karl, (lucas?, xiaohong?): Mar 13
+- [ ] read vyper code: daejun, yi: Mar 19?
+- [ ] extract vyper level spec: all: Mar 19?
 
 Large-scale evaluation
-- [ ] talk to andrew
-- [ ] run erc20 with minimal spec
-- [ ] crawl erc20 contracts
-- [ ] run minimal spec
+- [ ] talk to andrew: grigore: Mar 13
+- [ ] run erc20 with minimal spec: yi: Mar 16?
+- [ ] crawl erc20 contracts: ?
+- [ ] run minimal spec: ?
 
 Comparison with other tools
-- [ ] zeus, ndss
-- [ ] manticore, trail of bits
-- [ ] oyente
-- [ ] maian: arxiv 1802.06038
-- [ ] securify
+- [ ] zeus, ndss: ?
+- [ ] manticore, trail of bits: ?
+- [ ] oyente: ?
+- [ ] maian: arxiv 1802.06038: ?
+- [ ] securify: ?
 
 Solutions page
-- [ ] comparison table
+- [ ] comparison table: daejun: Mar 13
 
 Vyper semantics
-- [ ] release translation semantics with v1.0
-- [ ] test translation semantics with conformance test suite
-- [ ] standalone semantics
+- [ ] release translation semantics with v1.0: denis: ?
+- [ ] test translation semantics with conformance test suite: denis: ?
+- [ ] standalone semantics: yi: ?
 
 Contracts to verify
-- [ ] ERC777
-- [ ] DappSys
-- [ ] MultiSig: two versions
+- [ ] ERC777: ?
+- [ ] DappSys: ?
+- [ ] MultiSig: two versions: ?
 
 Completeness
-- [ ] function/transaction level specs
-- [ ] negative cases, so that union of lhs = total
-- [ ] external contract calls
+- [ ] function/transaction level specs: ?
+- [ ] negative cases, so that union of lhs = total: ?
+- [ ] external contract calls: ?
 
 Meta-level properties
-- [ ] totalSupply == sum(balances)
-- [ ] (limited) sequential consistency: ultimate way to prevent forerunning attacks
-- [ ] no stuck funds: liveness
+- [ ] totalSupply == sum(balances): ?
+- [ ] (limited) sequential consistency: ultimate way to prevent forerunning attacks: ?
+- [ ] no stuck funds: liveness: ?
