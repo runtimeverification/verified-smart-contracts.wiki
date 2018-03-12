@@ -27,6 +27,7 @@ Vyper semantics
 - [ ] release translation semantics with v1.0: denis: ?
 - [ ] test translation semantics with conformance test suite: denis: ?
 - [ ] standalone semantics: yi: ?
+- [ ] keq between solidity- and vyper-generated evm: ?
 
 Contracts to verify
 - [ ] DSToken: iustin: Mar 13
