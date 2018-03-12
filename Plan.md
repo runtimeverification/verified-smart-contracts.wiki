@@ -27,6 +27,7 @@ Vyper semantics
 - [ ] standalone semantics: yi: ?
 
 Contracts to verify
+- [ ] DSToken: iustin: Mar 13
 - [ ] ERC777: ?
 - [ ] DappSys: ?
 - [ ] MultiSig: two versions: ?
