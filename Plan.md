@@ -34,7 +34,7 @@ Contracts to verify
 
 Completeness
 - [ ] function/transaction level specs: ?
-- [ ] negative cases, so that union of lhs = total: ?
+- [ ] negative cases, so that union of lhs = top: ?
 - [ ] external contract calls: ?
 
 Meta-level properties
