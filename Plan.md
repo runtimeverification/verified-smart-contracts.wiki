@@ -44,4 +44,4 @@ Meta-level properties
 - [ ] no stuck funds: liveness: ?
 
 Usability
-- [ ] support solidity spec language: https://github.com/ethereum/solidity/tree/develop/libsolidity/formal
+- [ ] support [solidity spec language](https://github.com/ethereum/solidity/tree/develop/libsolidity/formal): ?
