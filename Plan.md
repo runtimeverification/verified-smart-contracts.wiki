@@ -6,7 +6,7 @@ Casper
 - [ ] extract vyper level spec: all: Mar 19?
 
 Large-scale evaluation
-- [ ] talk to andrew: grigore: Mar 13
+- [ ] talk to andrew: grigore: Mar 16?
 - [ ] run erc20 with minimal spec: yi: Mar 16?
 - [ ] crawl erc20 contracts: ?
 - [ ] run minimal spec: ?
