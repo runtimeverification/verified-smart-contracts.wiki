@@ -42,3 +42,6 @@ Meta-level properties
 - [ ] totalSupply == sum(balances): ?
 - [ ] (limited) sequential consistency: ultimate way to prevent forerunning attacks: ?
 - [ ] no stuck funds: liveness: ?
+
+Usability
+- [ ] support solidity spec language: https://github.com/ethereum/solidity/tree/develop/libsolidity/formal
