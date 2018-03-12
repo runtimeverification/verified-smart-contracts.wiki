@@ -18,7 +18,8 @@ Comparison with other tools
 - [ ] maian: arxiv 1802.06038: ?
 - [ ] securify: ?
 
-Solutions page
+Pages
+- [ ] revise repo readme files: brandon: Mar 13?
 - [ ] comparison table: daejun: Mar 13
 
 Vyper semantics
