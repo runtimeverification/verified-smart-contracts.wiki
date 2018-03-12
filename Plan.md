@@ -21,6 +21,7 @@ Comparison with other tools
 Pages
 - [ ] revise repo readme files: brandon: Mar 13?
 - [ ] comparison table: daejun: Mar 13
+- [ ] fix all [issues](https://github.com/runtimeverification/verified-smart-contracts/issues/1): daejun, yi: ?
 
 Vyper semantics
 - [ ] release translation semantics with v1.0: denis: ?
