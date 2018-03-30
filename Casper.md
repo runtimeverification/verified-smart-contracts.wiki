@@ -7,6 +7,10 @@ https://github.com/ethereum/casper/issues/57
 
 It is OK because a validator has to wait two dynasties (two finalized blocks) to join a validator set, then the case in which he has two different identities for the same ether deposit would mean that there were two different finalized blocks (competing forks) and some previous validators were slashed. In such a case, the community is expected to either choose a chain to rally behind or simply both chains continue to exist (like eth/eth-classic) in which the people not at fault continue to have funds on both.
 
+3. Bug caused by Vyper implicit conversion
+
+https://github.com/ethereum/casper/issues/67
+
 # Vyper compiler Discussion
 1. Support for integer division
 
