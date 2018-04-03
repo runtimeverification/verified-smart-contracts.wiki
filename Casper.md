@@ -26,5 +26,9 @@ https://github.com/ethereum/vyper/issues/716
    ```
    When `_s == 0`, `['div', '_v', ['exp', 2, ['sub', 0, '_s']]]` and `['mul', '_v', ['exp', 2, '_s']]]]` are the same. But in the `div` branch, it need to execute `sub` which potentially costs more gas. Suggest using `slt` instead of `sle`. On the other hand, [EIP145](https://github.com/ethereum/EIPs/blob/f6a0ec6c37b878b8f063b54a44c60013007f5b99/EIPS/eip-145.md) proposes supporting shift opcode directly in EVM. Not sure when it will happen.
 
+# Protocol Discussion
+
+1. accountable safety can be violated after many epochs without finalization (the "split network" case)
+
 # To Do
 1. Checking no reentrance exploit .
