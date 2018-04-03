@@ -11,6 +11,20 @@ It is OK because a validator has to wait two dynasties (two finalized blocks) to
 
 https://github.com/ethereum/casper/issues/67
 
+4. Validation code
+
+Q. Is it possible to run the validation code inside the casper contract? The validation code seems to be straightforward (essentially calling the precompiled ECDSA recovery contract), and I think we can add the code (parameterized by the validator's address) inside the casper contract. If so, we don't need to worry about the integrity of the validation code (no purity_checker etc). What have I missed here?
+https://github.com/karlfloersch/pyethereum/blob/develop/ethereum/hybrid_casper/casper_utils.py#L57-L60
+```
+                                            ['calldatacopy', 0, 0, 128],
+                                            ['call', 3000, 1, 0, 0, 128, 0, 32],
+                                            ['mstore', 0, ['eq', ['mload', 0], utils.bytes_to_int(address)]],
+                                            ['return', 0, 32]
+```
+
+A. The external validation code is inevitable to allow various different signature schemes to be used by different validators. So, there is a trade-off between security vs flexibility.
+
+
 # Vyper compiler Discussion
 1. Support for integer division
 
