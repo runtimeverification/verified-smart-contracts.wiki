@@ -24,8 +24,15 @@ https://github.com/karlfloersch/pyethereum/blob/develop/ethereum/hybrid_casper/c
 
 A. The external validation code is inevitable to allow various different signature schemes to be used by different validators. So, there is a trade-off between security vs flexibility.
 
+5. 
+
+https://runtimeverification.slack.com/archives/C8GDD1K5Y/p1522868989000127
+https://runtimeverification.slack.com/archives/C8GDD1K5Y/p1522870343000111
+https://runtimeverification.slack.com/archives/C8GDD1K5Y/p1522871403000427
+
 
 # Vyper compiler Discussion
+
 1. Support for integer division
 
 https://github.com/ethereum/vyper/issues/716
