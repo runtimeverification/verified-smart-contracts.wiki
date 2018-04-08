@@ -30,6 +30,9 @@ https://runtimeverification.slack.com/archives/C8GDD1K5Y/p1522868989000127
 https://runtimeverification.slack.com/archives/C8GDD1K5Y/p1522870343000111
 https://runtimeverification.slack.com/archives/C8GDD1K5Y/p1522871403000427
 
+https://github.com/ethereum/casper/issues/74
+https://github.com/ethereum/casper/issues/75
+
 
 # Vyper compiler Discussion
 
