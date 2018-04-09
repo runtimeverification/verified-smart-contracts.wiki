@@ -55,6 +55,8 @@ https://github.com/ethereum/vyper/issues/716
 1. accountable safety can be violated after many epochs without finalization (the "split network" case)
 
 2. plausible liveness can be violated when validators use a signature scheme where the private key is computable from three different signatures.
+   * add a reasonalbe assumption
+   * "no new signed message can be forged"
 
 # To Do
 1. Checking no reentrance exploit .
