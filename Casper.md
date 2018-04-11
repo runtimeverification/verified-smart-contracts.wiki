@@ -58,5 +58,12 @@ https://github.com/ethereum/vyper/issues/716
    * add a reasonalbe assumption
    * "no new signed message can be forged"
 
+```
+[2:55 PM] Yoichi Hirai (pirapira): I think plausible liveness requires some additional assumptions about the validators' signature scheme.  Let's say they use a weird signature scheme, where the private key is easily computable from three different signatures.  Then after 2/3 validators sign twice, they cannot make any progress without getting slashed.
+[2:56 PM] Yoichi Hirai (pirapira): but assuming a specific signature scheme is too restrictive.
+[2:58 PM] vbuterin: yeah, it does assume that the signature scheme satisfies standard security definitions and is otherwise not weird
+```
+
+
 # To Do
 1. Checking no reentrance exploit .
