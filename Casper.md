@@ -16,10 +16,10 @@ https://github.com/ethereum/casper/issues/67
 Q. Is it possible to run the validation code inside the casper contract? The validation code seems to be straightforward (essentially calling the precompiled ECDSA recovery contract), and I think we can add the code (parameterized by the validator's address) inside the casper contract. If so, we don't need to worry about the integrity of the validation code (no purity_checker etc). What have I missed here?
 https://github.com/karlfloersch/pyethereum/blob/develop/ethereum/hybrid_casper/casper_utils.py#L57-L60
 ```
-                                            ['calldatacopy', 0, 0, 128],
-                                            ['call', 3000, 1, 0, 0, 128, 0, 32],
-                                            ['mstore', 0, ['eq', ['mload', 0], utils.bytes_to_int(address)]],
-                                            ['return', 0, 32]
+['calldatacopy', 0, 0, 128],
+['call', 3000, 1, 0, 0, 128, 0, 32],
+['mstore', 0, ['eq', ['mload', 0], utils.bytes_to_int(address)]],
+['return', 0, 32]
 ```
 
 A. The external validation code is inevitable to allow various different signature schemes to be used by different validators. So, there is a trade-off between security vs flexibility.
@@ -27,28 +27,23 @@ A. The external validation code is inevitable to allow various different signatu
 5. 
 
 https://runtimeverification.slack.com/archives/C8GDD1K5Y/p1522868989000127
+
 https://runtimeverification.slack.com/archives/C8GDD1K5Y/p1522870343000111
+
 https://runtimeverification.slack.com/archives/C8GDD1K5Y/p1522871403000427
 
 https://github.com/ethereum/casper/issues/74
+
 https://github.com/ethereum/casper/issues/75
 
 
 # Vyper compiler Discussion
 
-1. Support for integer division
+1. https://github.com/ethereum/vyper/issues/775
 
-https://github.com/ethereum/vyper/issues/716
+2. https://github.com/ethereum/vyper/issues/768
 
-2. Improvement in `shift` function.
-
-`shift` is compiled to the following code:
-   ```
-      ['if', ['sle', '_s', 0], 
-             ['div', '_v', ['exp', 2, ['sub', 0, '_s']]], 
-             ['mul', '_v', ['exp', 2, '_s']]]]],
-   ```
-   When `_s == 0`, `['div', '_v', ['exp', 2, ['sub', 0, '_s']]]` and `['mul', '_v', ['exp', 2, '_s']]]]` are the same. But in the `div` branch, it need to execute `sub` which potentially costs more gas. Suggest using `slt` instead of `sle`. On the other hand, [EIP145](https://github.com/ethereum/EIPs/blob/f6a0ec6c37b878b8f063b54a44c60013007f5b99/EIPS/eip-145.md) proposes supporting shift opcode directly in EVM. Not sure when it will happen.
+3. https://github.com/ethereum/vyper/issues/767
 
 # Protocol Discussion
 
