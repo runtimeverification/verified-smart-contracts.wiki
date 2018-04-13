@@ -36,6 +36,14 @@ https://github.com/ethereum/casper/issues/74
 
 https://github.com/ethereum/casper/issues/75
 
+6.
+
+Daejun Park
+@danny.ryan You may already know this, but just in case. The `epoch_length` must be less than 256. Otherwise, `recommended_target_hash` will always throw, since the `BLOCKHASH` opcode returns 0 for a block number  behind more than 256. You may want to add an assertion for that in `__init__`.
+
+Danny Ryan
+ah, indeed. will add the assertion and a test case.
+
 
 # Vyper compiler Discussion
 
