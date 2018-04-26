@@ -44,6 +44,10 @@ Daejun Park
 Danny Ryan
 ah, indeed. will add the assertion and a test case.
 
+Issued and fixed:
+https://github.com/ethereum/casper/issues/83
+https://github.com/ethereum/casper/pull/114
+
 
 # Vyper compiler Discussion
 
