@@ -85,3 +85,16 @@ The loop invariant:
 We need to prove the following claims, but it can be done with looking at the loop body only.
 - M1:  if signatures[i] is valid, it continues to the next iteration (i.e., goes back to the loop head).
 - M2:  if signatures[i] is NOT valid, it returns false.
+
+
+## OwnerManager
+
+### `addOwnerWithThreshold`
+
+Although it is very unlikely, but if `ownerCount` is corrupted (possibly due to the hash collision), `ownerCount++` may have the overflow, resulting in `ownerCount` being zero, provided that `threshold == _threshold`.  In the case of `threshold != _threshold`, however, if `ownerCount++` has the overflow, `changeThreshold` will always revert since the following two requirements cannot be satisfied at the same time, where `ownerCount` is zero:
+```
+        // Validate that threshold is smaller than number of owners.
+        require(_threshold <= ownerCount, "Threshold cannot exceed owner count");
+        // There has to be at least one Safe owner.
+        require(_threshold >= 1, "Threshold needs to be greater than 0");
+```
