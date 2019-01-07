@@ -86,6 +86,139 @@ We need to prove the following claims, but it can be done with looking at the lo
 - M1:  if signatures[i] is valid, it continues to the next iteration (i.e., goes back to the loop head).
 - M2:  if signatures[i] is NOT valid, it returns false.
 
+```
+[checkSignatures]
+pc: PC_FUN_BEGIN => PC_FUN_END
+wordStack: CONSUME_HASH : DATA_HASH : WS => RESULT : WS             ; some arguments on stack (?)
+localMem: MEM:IMap => storeRange(MEM, HAVOC_START, HAVOC_WIDTH, _)  ; localMem is updated but we don't care (?)
+proxy_storage: STORAGE:IMap                                         ; storage is not updated (?)
++requires:                                                          ; some arguments on memory (?)
+    andBool selectRange(MEM, DATA_LOC, DATA_WIDTH) ==K DATA_BUF
+    andBool selectRange(MEM, SIGS_LOC, SIGS_WIDTH) ==K SIGS_BUF
+    andBool select(STORAGE, #hashedLocation({COMPILER}, {THRESHOLD}, .IntList)) ==Int THRESHOLD
+
+[checkSignatures-success]
++requires:
+    andBool #fii(SIGS_BUF, DATA_HASH, DATA_BUF, STORAGE, MSG_SENDER) >=Int THRESHOLD
++ensures:
+    andBool RESULT ==Int 1
+
+[checkSignatures-failure]
++requires:
+    andBool #fii(SIGS_BUF, DATA_HASH, DATA_BUF, STORAGE, MSG_SENDER) <Int THRESHOLD
++ensures:
+    andBool RESULT ==Int 0
+
+
+[checkSignatures-loop]
+pc: PC_LOOP_HEAD => PC_FUN_END  ; no meaningful stuff after the loop
++requires:
+    andBool 0 <=Int I andBool I <Int THRESHOLD
+    andBool I <=Int #fii(SIGS_BUF, DATA_HASH, DATA_BUF, STORAGE, MSG_SENDER)
+
+[checkSignatures-loop-success]
++requires:
+    andBool #fii(SIGS_BUF, DATA_HASH, DATA_BUF, STORAGE, MSG_SENDER) >=Int THRESHOLD
++ensures:
+    andBool RESULT ==Int 1
+
+[checkSignatures-loop-failure]
++requires:
+    andBool #fii(SIGS_BUF, DATA_HASH, DATA_BUF, STORAGE, MSG_SENDER) <Int THRESHOLD
++ensures:
+    andBool RESULT ==Int 0
+
+
+[checkSignatures-loop-body]
++requires:
+    andBool CURRENT_OWNER ==Int #signer(SIGS_BUF, I)
+
+[checkSignatures-loop-body-success]
+pc: PC_LOOP_HEAD
+wordStack: (LAST_OWNER => CURRENT_OWNER) : (I => I +Int 1) : WS
++requires:
+    andBool #isValid(SIGS_BUF, I, DATA_HASH, DATA_BUF, STORAGE, MSG_SENDER)
+
+[checkSignatures-loop-body-failure]
+pc: PC_LOOP_HEAD => PC_FUN_END
+wordStack: LAST_OWNER : I : WS
++requires:
+    andBool notBool #isValid(SIGS_BUF, I, DATA_HASH, DATA_BUF, STORAGE, MSG_SENDER)
++ensures:
+    andBool RESULT ==Int 0
+
+
+; syntax Int  ::= #fii        ( WordStack , Int , WordStack , IMap , Int ) [function, smtlib(fii)] // first-invalid-signature-index
+; syntax Bool ::= #isValid    ( WordStack , Int , WordStack , IMap , Int ) [function, smtlib(isValid)]
+; syntax Bool ::= #isValidSig ( WordStack , Int , WordStack , IMap , Int ) [function, smtlib(isValidSig)]
+; syntax Bool ::= #isValidSignature ( Int , WordStack , WordStack ) [function, smtlib(isValidSignature)] // ISignatureValidator(currentOwner).isValidSignature(data, contractSignature)
+; syntax Int  ::= #signer ( WordStack , Int , WordStack ) [function]
+; syntax Int  ::= #sigR   ( WordStack , Int ) [function]
+; syntax Int  ::= #sigS   ( WordStack , Int ) [function]
+; syntax Int  ::= #sigV   ( WordStack , Int ) [function]
+;
+; rule 0 <=Int #fii(_,_,_,_,_)          => true
+; rule         #fii(_,_,_,_,_) <Int ??? => true
+;
+; // axiomatization of #fii
+;
+; rule #isValid(SIGS, I, DATA_HASH, DATA_BUF, STORAGE, MSG_SENDER) => true  requires I  <Int #fii(SIGS, DATA_HASH, DATA_BUF, STORAGE, MSG_SENDER)
+; rule #isValid(SIGS, I, DATA_HASH, DATA_BUF, STORAGE, MSG_SENDER) => false requires I ==Int #fii(SIGS, DATA_HASH, DATA_BUF, STORAGE, MSG_SENDER)
+;
+; // axiomatization of #isValid
+;
+; rule #isValid   (SIGS, I, DATA_HASH, DATA_BUF, STORAGE, MSG_SENDER)
+;   => #isValidSig(SIGS, I, DATA_HASH, DATA_BUF, STORAGE, MSG_SENDER)
+;      andBool #signer(SIGS, I, DATA_HASH) >Int #signer(SIGS, I -Int 1, DATA_HASH)
+;      andBool select(STORAGE, #hashedLocation({COMPILER}, {OWNERS}, #signer(SIGS, I, DATA_HASH))) =/=Int 0
+;
+; rule #signer(_, I, _) => 0 requires I <Int 0  // address lastOwner = address(0);
+;
+; // axiomatization of #isValidSig for each signature type
+;
+; rule #isValidSig(SIGS, I, DATA_HASH, DATA_BUF, STORAGE, MSG_SENDER)
+;   => #isValidSignature(#signer(SIGS, I, DATA_HASH),                                                     // currentOwner
+;                        DATA_BUF,                                                                        // data
+;                        #bufSeg(SIGS, #sigS(SIGS,I) +Int 32, #asWord(#bufSeg(SIGS, #sigS(SIGS,I), 32)))) // contractSignature
+;   requires #sigV(SIGS, I) ==Int 0
+;
+; rule #isValidSig(SIGS, I, DATA_HASH, DATA_BUF, STORAGE, MSG_SENDER)
+;   => MSG_SENDER ==Int #sigR(SIGS, I)
+;      orBool select(STORAGE, #hashedLocation({COMPILER}, {APPROVED_HASHES}, #sigR(SIGS, I) DATA_HASH)) =/=Int 0
+;   requires #sigV(SIGS, I) ==Int 1
+;
+; /* in case the above doesn't work
+; rule #isValidSig(SIGS, I, DATA_HASH, DATA_BUF, STORAGE, MSG_SENDER) => true
+;   requires #sigV(SIGS, I) ==Int 1 andBool MSG_SENDER ==Int #sigR(SIGS, I)
+;
+; rule #isValidSig(SIGS, I, DATA_HASH, DATA_BUF, STORAGE, MSG_SENDER)
+;   => select(STORAGE, #hashedLocation({COMPILER}, {APPROVED_HASHES}, #sigR(SIGS, I) DATA_HASH)) =/=Int 0
+;   requires #sigV(SIGS, I) ==Int 1 andBool MSG_SENDER =/=Int #sigR(SIGS, I)
+; */
+;
+; rule #isValidSig(SIGS, I, DATA_HASH, DATA_BUF, STORAGE, MSG_SENDER)
+;   => notBool #ecrecEmpty(#ecrecData(SIGS, I, DATA_HASH))
+;   requires #sigV(SIGS, I) =/=Int 0
+;    andBool #sigV(SIGS, I) =/=Int 1
+;
+; // definition of #signer
+;
+; rule #signer(SIGS, I, DATA_HASH) => #symEcrec(#ecrecData(SIGS, I, DATA_HASH)) requires I >=Int 0 andBool   #sigV(SIGS, I) =/=Int 0 andBool #sigV(SIGS, I) =/=Int 1   andBool notBool #ecrecEmpty(#ecrecData(SIGS, I, DATA_HASH))
+; rule #signer(SIGS, I, DATA_HASH) => 0                                         requires I >=Int 0 andBool   #sigV(SIGS, I) =/=Int 0 andBool #sigV(SIGS, I) =/=Int 1   andBool         #ecrecEmpty(#ecrecData(SIGS, I, DATA_HASH))
+; rule #signer(SIGS, I, DATA_HASH) => #sigR(SIGS, I)                            requires I >=Int 0 andBool ( #sigV(SIGS, I)  ==Int 0  orBool #sigV(SIGS, I)  ==Int 1 )
+;
+; syntax WordStack ::= #ecrecData ( WordStack , Int , WordStack ) [function]
+; rule #ecrecData(SIGS, I, DATA_HASH) => #encodeArgs(#bytes32(DATA_HASH), #uint8(#sigV(SIGS,I)), #bytes32(#sigR(SIGS,I)), #bytes32(#sigS(SIGS,I)))
+;
+; // definition of #sigR, #sigS, #sigV
+;
+; rule #sigR(SIGS, I) => #asWord(#bufSeg(SIGS, 65 *Int I        , 32))
+; rule #sigS(SIGS, I) => #asWord(#bufSeg(SIGS, 65 *Int I +Int 32, 32))
+; rule #sigV(SIGS, I) =>         #bufElm(SIGS, 65 *Int I +Int 64)
+
+
+```
+
 
 ## OwnerManager
 
