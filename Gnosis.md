@@ -231,3 +231,26 @@ Although it is very unlikely, but if `ownerCount` is corrupted (possibly due to 
         // There has to be at least one Safe owner.
         require(_threshold >= 1, "Threshold needs to be greater than 0");
 ```
+
+## Gas consumption
+
+### `[checkSignatures-loop-body-success-v1-owner]`
+```
+gas: #gas(INITGAS, NONMEMGAS, MEMGAS)
+  => #gas(INITGAS, NONMEMGAS +Int 1061, MEMGAS +Int (Cmem(BYZANTIUM, FINAL_MEM_USAGE) -Int Cmem(BYZANTIUM, MU)))
+; FINAL_MEM_USAGE ==Int #memoryUsageUpdate(MU, SIGS_LOC +Int (65 *Int I +Int 65), 32)
+```
+
+### `[checkSignatures-loop-body-success-v1-not-owner]`
+```
+gas: #gas(INITGAS, NONMEMGAS, MEMGAS)
+  => #gas(INITGAS, NONMEMGAS +Int 6622, MEMGAS +Int (Cmem(BYZANTIUM, FINAL_MEM_USAGE) -Int Cmem(BYZANTIUM, MU)))
+; FINAL_MEM_USAGE ==Int #memoryUsageUpdate(MU, SIGS_LOC +Int (65 *Int I +Int 65), 32)
+```
+### `[checkSignatures-loop-body-success-v_else]`
+```
+gas: #gas(INITGAS, NONMEMGAS, MEMGAS)
+  => #gas(INITGAS, NONMEMGAS +Int Cgascap(..) +Int 1334 -Int Cgascap(..) +Int 3496, MEMGAS +Int (Cmem(BYZANTIUM, FINAL_MEM_USAGE) -Int Cmem(BYZANTIUM, MU)))
+; == #gas(INITGAS, NONMEMGAS +Int 4830, MEMGAS +Int (Cmem(BYZANTIUM, FINAL_MEM_USAGE) -Int Cmem(BYZANTIUM, MU)))
+; FINAL_MEM_USAGE ==Int #memoryUsageUpdate(MU, NEXT_LOC +Int 128 , 32)
+```
