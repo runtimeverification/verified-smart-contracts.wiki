@@ -12,6 +12,8 @@ which may initiate the same transaction using the same calldata, where `nonce` w
 
 At least, a malicious owner can execute a transaction multiple times, without the approval of the other owners, as long as gas remains. Moreover, if a benign owner calls another malicious contract for the signature validation, the malicious contract can exploit it even if he is not an owner.
 
+Recommendation:
+Increment `nonce` before calling `checkSignatures`.
 
 ## `checkSignatures`
 
