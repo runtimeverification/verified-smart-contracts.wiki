@@ -10,6 +10,8 @@ https://github.com/gnosis/safe-contracts/blob/v0.1.0/contracts/GnosisSafe.sol#L1
 
 which may initiate the same transaction using the same calldata, where `nonce` will remain the same, and thus the same `txHashData` will be generated, allowing the same signatures to be used to approve the same transaction multiple times.
 
+At least, a malicious owner can execute a transaction multiple times, without the approval of the other owners, as long as gas remains. Moreover, if a benign owner calls another malicious contract for the signature validation, the malicious contract can exploit it even if he is not an owner.
+
 
 ## `checkSignatures`
 
