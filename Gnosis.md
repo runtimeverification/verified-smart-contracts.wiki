@@ -1,3 +1,16 @@
+## `execTransaction`
+
+A reentrancy attack is possible, since `checkSignatures` is called before `nonce` is incremented:
+
+https://github.com/gnosis/safe-contracts/blob/v0.1.0/contracts/GnosisSafe.sol#L90-L92
+
+Here `checkSignatures` can call an external contract, `ISignatureValidator.isValidSignature()`:
+
+https://github.com/gnosis/safe-contracts/blob/v0.1.0/contracts/GnosisSafe.sol#L161
+
+which may initiate the same transaction using the same calldata, where `nonce` will remain the same, and thus the same `txHashData` will be generated, allowing the same signatures to be used to approve the same transaction multiple times.
+
+
 ## `checkSignatures`
 
 ### Local validity check
