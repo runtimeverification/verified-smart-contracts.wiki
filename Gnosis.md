@@ -1,6 +1,6 @@
 ## `execTransaction`
 
-A reentrancy attack is possible, since `checkSignatures` is called before `nonce` is incremented:
+A reentrancy vulnerability exists, since `checkSignatures` is called before `nonce` is incremented:
 
 https://github.com/gnosis/safe-contracts/blob/v0.1.0/contracts/GnosisSafe.sol#L90-L92
 
