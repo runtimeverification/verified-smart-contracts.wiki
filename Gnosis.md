@@ -15,6 +15,47 @@ At least, a malicious owner can execute a transaction multiple times, without th
 Recommendation:
 Increment `nonce` before calling `checkSignatures`.
 
+
+
+## zero and precompiled contract addresses
+
+`execTransaction` does not reject the case of `to` being the zero address `0x0`, which may lead to an *internal* transaction to the zero address, via the following function call sequence:
+
+* https://github.com/gnosis/safe-contracts/blob/v0.1.0/contracts/GnosisSafe.sol#L95
+* https://github.com/gnosis/safe-contracts/blob/v0.1.0/contracts/base/Executor.sol#L17
+* https://github.com/gnosis/safe-contracts/blob/v0.1.0/contracts/base/Executor.sol#L33
+
+Unlike a regular transaction to the zero address, which creates a new account, an internal transaction to the zero address behaves the same as other transactions to non-zero addresses, i.e., sending the ether to the zero address account (which indeed exists: https://etherscan.io/address/0x0000000000000000000000000000000000000000) and executing the code associated to it (which is empty in this case).
+
+Although it is the users' responsibility that ensures correctness of the transaction data, it is quite possible that a certain user may not be aware of the difference between regular and internal transactions to the zero address, sending a transaction data to `execTransaction` with `to == 0x0`, expecting that it creates a new account.  Since an internal transaction to the zero address mostly succeeds (note that it spends a little gas, without needing to pay the `G_newaccount` (25,000) gas fee since the zero-address account already exists), it may cause the ether stuck at 0x0, which could be serious when the user attaches a large amount of ether as a startup fund for the new account.
+
+Recommendation:
+- reject `execTransaction` when `to == address(0)`.
+
+
+#### Minor Related Note:
+
+`handlePayment` sends the ether to `receiver`:
+
+* https://github.com/gnosis/safe-contracts/blob/v0.1.0/contracts/GnosisSafe.sol#L120
+
+where `receiver` is non-zero, since `tx.origin` cannot be zero.
+But, `receiver` could be still a non-owned account, especially one of the precompiled (0x1 - 0x8) contract addresses.
+Here `receiver.send(amount)` will succeed even with the small gas stipend 2300 for some precompiled contracts (at least, 0x2, 0x3, 0x4, and 0x6). Below is the gas cost for executing each precompiled contract.
+
+- 0x1: ECREC: 3000
+- 0x2: SHA256: 60 + 12 * (byte-size-of-call-data)
+- 0x3: RIP160: 600 + 120 * (byte-size-of-call-data)
+- 0x4: ID: 15 + 3 * (byte-size-of-call-data)
+- 0x5: MODEXP: (complex-gas-cost-model)
+- 0x6: ECADD: 500
+- 0x7: ECMUL: 40000
+- 0x8: ECPAIRING: 100000 + ...
+
+
+
+
+
 ## `checkSignatures`
 
 ### Local validity check
@@ -271,3 +312,4 @@ gas: #gas(INITGAS, NONMEMGAS, MEMGAS)
 ; == #gas(INITGAS, NONMEMGAS +Int 4830, MEMGAS +Int (Cmem(BYZANTIUM, FINAL_MEM_USAGE) -Int Cmem(BYZANTIUM, MU)))
 ; FINAL_MEM_USAGE ==Int #memoryUsageUpdate(MU, NEXT_LOC +Int 128 , 32)
 ```
+
