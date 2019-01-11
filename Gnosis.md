@@ -35,13 +35,13 @@ Recommendation:
 
 #### Minor Related Note:
 
-`handlePayment` sends the ether to `receiver`:
+`handlePayment` may send the ether to `receiver`:
 
 * https://github.com/gnosis/safe-contracts/blob/v0.1.0/contracts/GnosisSafe.sol#L120
 
 where `receiver` is non-zero, since `tx.origin` cannot be zero.
 But, `receiver` could be still a non-owned account, especially one of the precompiled (0x1 - 0x8) contract addresses.
-Here `receiver.send(amount)` will succeed even with the small gas stipend 2300 for some precompiled contracts (at least, 0x2, 0x3, 0x4, and 0x6). Below is the gas cost for executing each precompiled contract.
+Here `receiver.send(amount)` will succeed even with the small gas stipend 2300 for some precompiled contracts (at least, for 0x2, 0x3, 0x4, and 0x6). Below is the gas cost for executing each precompiled contract.
 
 - 0x1: ECREC: 3000
 - 0x2: SHA256: 60 + 12 * (byte-size-of-call-data)
