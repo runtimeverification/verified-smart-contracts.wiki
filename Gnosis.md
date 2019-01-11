@@ -22,7 +22,7 @@ Increment `nonce` before calling `checkSignatures`.
 
 2. Owner 1 generates the transaction data for this transfer and ensures that allocated gas is 10x required amount to complete the transaction.
 
-3. Owner 1 requests signatures for this transaction from the other owners. He verifies that none of these signatures are pre-approved hashes (If any of the other owners uses pre-approved hash signaure, attack cannot be performed). See (this page|https://gnosis-safe.readthedocs.io/en/latest/contracts/signatures.html) for the 3 types of signature validation.
+3. Owner 1 requests signatures for this transaction from the other owners. He verifies that none of these signatures are pre-approved hashes (If any of the other owners uses pre-approved hash signaure, attack cannot be performed). See [this page](https://gnosis-safe.readthedocs.io/en/latest/contracts/signatures.html) for the 3 types of signature validation.
 
 4. Owner 1 registers a malicious ISignatureValidator contract into his own account, that once invoked, will call the gnosis safe with the same call data as long as there is enough gas.
 
