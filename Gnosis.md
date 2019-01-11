@@ -28,7 +28,7 @@ Conditions required for this attack to be possible:
 
 3. Owner 1 requests signatures for this transaction from the other owners.
 
-4. Owner 1 registers a malicious `ISignatureValidator` contract into his own account, that once invoked, will call the Gnosis Safe with the same call data as long as there is enough gas, then return true. For this, the contract deployed in the account of owner 1 must either be malicious from the start or upgradeable.
+4. Owner 1 registers a malicious `ISignatureValidator` contract into his own account, that once invoked, will call the Gnosis Safe with the same call data as long as there is enough gas, then return true.
 
 5. Owner 1 generates a signature for the transaction, of type [EIP-1271](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-1271.md), e.g. it will call the `ISignatureValidator`.
 
