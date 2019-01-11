@@ -24,15 +24,15 @@ Increment `nonce` before calling `checkSignatures`.
 
 3. Owner 1 requests signatures for this transaction from the other owners. He verifies that none of these signatures are pre-approved hashes (If any of the other owners uses pre-approved hash signaure, attack cannot be performed). See [this page](https://gnosis-safe.readthedocs.io/en/latest/contracts/signatures.html) for the 3 types of signature validation.
 
-4. Owner 1 registers a malicious ISignatureValidator contract into his own account, that once invoked, will call the gnosis safe with the same call data as long as there is enough gas.
+4. Owner 1 registers a malicious `ISignatureValidator` contract into his own account, that once invoked, will call the Gnosis Safe with the same call data as long as there is enough gas, then return true.
 
-5. Owner 1 generates a signature for the transaction, of type eip-1271, e.g. it will call the ISignatureValidator.
+5. Owner 1 generates a signature for the transaction, of type [EIP-1271](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-1271.md), e.g. it will call the `ISignatureValidator`.
 
-6. Owner 1 calls the safe with transaction data and all the signatues.
+6. Owner 1 calls the Gnosis Safe with the transaction data and all the signatues.
 
-7. When the signature of owner 1 is about to be verified, the malicious ISignatureValidator will be invoked, that will successfully call the safe again with the same data, recusrively, 9 more times.
+7. During signature verification phase, Gnosis Safe invokes the malicious ISignatureValidator, that successfully calls the safe again with the same data, recursively, 9 more times.
 
-8. As a result, Owner 1 will receive into his account 10X the amount of tokens approved by the other owners.
+8. In the end, Owner 1 receives into his account 10X the amount of tokens approved by the other owners.
 
 # Other Issues/Recommendations
 
