@@ -1,4 +1,5 @@
-## `execTransaction`
+# Critical Vulnerabilities
+## Reentrancy attack in `execTransaction`
 
 A reentrancy vulnerability exists, since `checkSignatures` is called before `nonce` is incremented:
 
@@ -15,7 +16,25 @@ At least, a malicious owner can execute a transaction multiple times, without th
 Recommendation:
 Increment `nonce` before calling `checkSignatures`.
 
+### Attack Scenario
 
+1. Suppose we have a Gnosis safe managed by several owners, which controls access to an account that holds ERC20 tokens. At some point they agree to transfer X tokens from the safe to the personal account of owner 1.
+
+2. Owner 1 generates the transaction data for this transfer and ensures that allocated gas is 10x required amount to complete the transaction.
+
+3. Owner 1 requests signatures for this transaction from the other owners. He verifies that none of these signatures are pre-approved hashes (If any of the other owners uses pre-approved hash signaure, attack cannot be performed). See (this page|https://gnosis-safe.readthedocs.io/en/latest/contracts/signatures.html) for the 3 types of signature validation.
+
+4. Owner 1 registers a malicious ISignatureValidator contract into his own account, that once invoked, will call the gnosis safe with the same call data as long as there is enough gas.
+
+5. Owner 1 generates a signature for the transaction, of type eip-1271, e.g. it will call the ISignatureValidator.
+
+6. Owner 1 calls the safe with transaction data and all the signatues.
+
+7. When the signature of owner 1 is about to be verified, the malicious ISignatureValidator will be invoked, that will successfully call the safe again with the same data, recusrively, 9 more times.
+
+8. As a result, Owner 1 will receive into his account 10X the amount of tokens approved by the other owners.
+
+# Other Issues/Recommendations
 
 ## zero and precompiled contract addresses
 
