@@ -54,7 +54,7 @@ The attack is possible due to the following factors:
 
 Consequently, the transaction initiator can setup a malicious `ISignatureValidator` for his own account, that consumes a large amount of gas. Let's say almost maximum gas for a block. For transactions initiated by him, he will use EIP-1271 signature validation and will allocate enough gas to cover the cost of useful payload and of malicious `ISignatureValidator`. At the end of transaction he will get refunded for all the consumed gas, from the SafeContracts account. Other owners won't be aware of how much gas was consumed, because allocated gas is not part of validated signature.
 
-Up to this point the malicious owner cannot get any financial benefit other than executing some additional payload for free. However, the custom refund options give room for more abuse.
+Up to this point the malicious owner cannot get any financial benefit other than executing some payload for free. However, the custom refund options give room for more abuse.
 
 One customization allows getting a refund in some different token. It is realistic to assume that `gasPrice` for the refund token could be higher than the market value. For example because it was not updated for a long time and `gasPrice` no longer reflects the actual market value of the token. At the same time owners might consider this discrepancy irrelevant for example because gas price was always small and there was no need to be precise. If the expensive ISignatureValidator is used combined with token refund and outdated gasPrice, the transaction initiator can get a refund many times larger than the Ethereum block size.
 
