@@ -62,7 +62,7 @@ The other customization allows sending the refund to a different account than `t
 
 The maximum gain an attacker may get from this vulnerability is `block_gas_limit * (actual_token_value - gasPrice)`, so is likely small. That is why we don't classify it as critical vulnerability. However it is a valid attack vector.
 
-One possible solution is to limit available gas when calling `ISignatureValidator` to a small predetermined value.
+One possible solution is to limit available gas when calling `ISignatureValidator` to a small predetermined value. Careful gas limits on external contract calls are a common security practive. For example When sending tokens with `msg.sender.send(ethAmt)`, gas is automatically limited to `2300`([source](https://medium.com/@JusDev1988/reentrancy-attack-on-a-smart-contract-677eae1300f2)).
 
 # Other Issues/Recommendations
 
