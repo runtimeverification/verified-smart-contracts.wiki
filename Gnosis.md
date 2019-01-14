@@ -52,7 +52,7 @@ The attack is possible due to the following factors:
 - The call to `ISignatureValidator` does not have a gas cap.
 - The total gas allocated for the transaction is not part of transaction signature.
 
-Consequently, the transaction initiator can setup a malicious `ISignatureValidator` for his own account, that consumes a large amount of gas. Let's say almost maximum gas for a block. For transactions initiated by him, he will use EIP-1271 signature validation and will allocate enough gas to cover the cost of useful payload and of malicious `ISignatureValidator`. At the end of transaction he will get refunded for all the consumed gas, from the SafeContracts account, and other owners won't be aware of how much gas was consumed. This is because allocated gas is not part of validated signature.
+Consequently, the transaction initiator can setup a malicious `ISignatureValidator` for his own account, that consumes a large amount of gas. Let's say almost maximum gas for a block. For transactions initiated by him, he will use EIP-1271 signature validation and will allocate enough gas to cover the cost of useful payload and of malicious `ISignatureValidator`. At the end of transaction he will get refunded for all the consumed gas, from the SafeContracts account. Other owners won't be aware of how much gas was consumed, because allocated gas is not part of validated signature.
 
 Up to this point the malicious owner cannot get any financial benefit other than executing some additional payload for free. However, the custom refund options give room for more abuse.
 
