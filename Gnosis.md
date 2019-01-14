@@ -32,11 +32,37 @@ Conditions required for this attack to be possible:
 
 5. Owner 1 generates a signature for the transaction, of type [EIP-1271](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-1271.md), e.g. it will call the `ISignatureValidator`.
 
-6. Owner 1 calls the Gnosis Safe with the transaction data and all the signatues.
+6. Owner 1 calls the Gnosis Safe with the transaction data and all the signatures.
 
 7. During signature verification phase, Gnosis Safe invokes the malicious ISignatureValidator, that successfully calls the safe again with the same data, recursively, 9 more times.
 
 8. In the end, Owner 1 receives into his account 10X the amount of tokens approved by the other owners.
+
+# Other Vulnerabilities
+## `ISignatureValidator` gas abuse and refund
+In this attack vector the account that initiated the transaction can consume large amounts of gas for free, unnoticed by other owners, and possibly receive a refund larger than the amount of gas consumed.
+
+The attack is possible due to the following factors:
+- At the end of `execTransaction` a refund is emitted for the amount of gas consumed during the transaction.
+- By default refund is sent to `tx.origin`, e.g. the non-contract account that initiated the transaction, but this can be overridden by transaction parameter `refundReceiver`.
+- Refund can be sent in either ether or another token, in which case token and conversion rate are given by transaction parameters `gasToken` and `gasPrice`. If token is used, refund is sent through `ERC20` function `transfer`.
+- The gas cap for the external call managed by this transaction is given by transaction parameter `safeTxGas`.
+- All transaction parameters are part of transaction signature that has to be approved by the `threshold` amount of owners.
+- However, the external call managed by the transaction is not the only external call performed. If a signature is verified using `EIP-1271`, then an external call to `ISignatureValidator` will be performed during `checkSignatures`.
+- The call to `ISignatureValidator` does not have a gas cap.
+- The total gas allocated for the transaction is not part of transaction signature.
+
+Consequently, the transaction initiator can setup a malicious `ISignatureValidator` for his own account, that consumes a large amount of gas. Let's say almost maximum gas for a block. For transactions initiated by him, he will use EIP-1271 signature validation and will allocate enough gas to cover the cost of useful payload and of malicious `ISignatureValidator`. At the end of transaction he will get refunded for all the consumed gas, from the SafeContracts account, and other owners won't be aware of how much gas was consumed. This is because allocated gas is not part of validated signature.
+
+Up to this point the malicious owner cannot get any financial benefit other than executing some additional payload for free. However, the custom refund options give room for more abuse.
+
+One customization allows getting a refund in some different token. It is realistic to assume that `gasPrice` for the refund token could be higher than the market value. For example because it was not updated for a long time and `gasPrice` no longer reflects the actual market value of the token. At the same time owners might consider this discrepancy irrelevant for example because gas price was always small and there was no need to be precise. If the expensive ISignatureValidator is used combined with token refund and outdated gasPrice, the transaction initiator can get a refund many times larger than the Ethereum block size.
+
+The other customization allows sending the refund to a different account than `tx.origin`. If it is the same account that controls `ISignatureValidator` actual implementation, and is not under the control of the transaction initiator, then abuse can happen without the knowledge of any owner.
+
+The maximum gain an attacker may get from this vulnerability is `block_gas_limit * (actual_token_value - gasPrice)`, so is likely small. That is why we don't classify it as critical vulnerability. However it is a valid attack vector.
+
+One possible solution is to limit available gas when calling `ISignatureValidator` to a small predetermined value.
 
 # Other Issues/Recommendations
 
