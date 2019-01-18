@@ -39,6 +39,9 @@ Conditions required for this attack to be possible:
 8. In the end, Owner 1 receives into his account 10X the amount of tokens approved by the other owners.
 
 # Other Vulnerabilities
+
+
+
 ## `ISignatureValidator` gas abuse and refund
 In this attack vector the account that initiated the transaction can consume large amounts of gas for free, unnoticed by other owners, and possibly receive a refund larger than the amount of gas consumed.
 
@@ -64,7 +67,11 @@ The maximum gain an attacker may get from this vulnerability is `block_gas_limit
 
 One possible solution is to limit available gas when calling `ISignatureValidator` to a small predetermined value. Careful gas limits on external contract calls are a common security practive. For example When sending tokens with `msg.sender.send(ethAmt)`, gas is automatically limited to `2300`([source](https://medium.com/@JusDev1988/reentrancy-attack-on-a-smart-contract-677eae1300f2)).
 
+
+
 # Other Issues/Recommendations
+
+
 
 ## zero and precompiled contract addresses
 
@@ -80,6 +87,9 @@ Although it is the users' responsibility that ensures correctness of the transac
 
 Recommendation:
 - reject `execTransaction` when `to == address(0)`.
+
+
+
 
 
 #### Minor Related Note:
@@ -100,6 +110,22 @@ Here `receiver.send(amount)` will succeed even with the small gas stipend 2300 f
 - 0x6: ECADD: 500
 - 0x7: ECMUL: 40000
 - 0x8: ECPAIRING: 100000 + ...
+
+
+## Missing check of contract existence
+
+`execTransaction` misses the contract existence check for `to`, and thus it can cause lost ethers.
+
+According to the [Solidity document](https://solidity.readthedocs.io/en/v0.5.0/control-structures.html?highlight=non-existent#error-handling-assert-require-revert-and-exceptions):
+
+> The low-level functions `call`, `delegatecall` and `staticcall` return `true` as their first return value if the called account is non-existent, as part of the design of EVM. Existence must be checked prior to calling if desired.
+
+That is, if the user transaction is supposed to call an external contract with the ether payment `value > 0`, but makes a mistakes of referring to a non-existing address, the `execute` function silently returns true after transferring `value` to the non-existing account, resulting in the loss of the ethers.
+
+However, it is understood that simply adding the contract existence check is not a solution, since there exists a use case that the user transaction is meant to send ethers to a non-contract account, in which case the existence check is not trivial.
+
+Recommendation:
+Differentiate two types of user transactions, i.e., contract call transaction and send transaction, and implement the contract existence check for the contract call transaction. For the send transaction, explicitly mention this limitation in the document of `execTransaction`, and/or implement an existence check for regular accounts at the client side.
 
 
 
