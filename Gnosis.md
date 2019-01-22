@@ -388,3 +388,8 @@ gas: #gas(INITGAS, NONMEMGAS, MEMGAS)
 ; FINAL_MEM_USAGE ==Int #memoryUsageUpdate(MU, NEXT_LOC +Int 128 , 32)
 ```
 
+### Lazy enum type check
+
+The `operation` argument value must be with the range of `Enum.Operation`, i.e., [0,2] inclusive, and the Solidity compiler is supposed to generate the range check in the compiled bytecode.  But it turns out that the range check does not appear in the `execTransaction` function, but it appears only inside the `execute` function.  We have not found yet any exploit of this missing range check, but it is a potential vulnerability that needs an extra examination whenever the new bytecode is generated.
+
+Recommendation: examine bytecode whenever the bytecode is updated.
