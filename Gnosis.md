@@ -221,3 +221,22 @@ gas: #gas(INITGAS, NONMEMGAS, MEMGAS)
 The `operation` argument value must be with the range of `Enum.Operation`, i.e., [0,2] inclusive, and the Solidity compiler is supposed to generate the range check in the compiled bytecode.  But it turns out that the range check does not appear in the `execTransaction` function, but it appears only inside the `execute` function.  We have not found yet any exploit of this missing range check, but it is a potential vulnerability that needs an extra examination whenever the new bytecode is generated.
 
 Recommendation: examine bytecode whenever the bytecode is updated.
+
+
+### Potential overflow if contract invariant is not met
+
+There are several places where SafeMath is not used for the arithmetic operations.
+
+https://github.com/gnosis/safe-contracts/blob/v0.1.0/contracts/GnosisSafe.sol#L92
+https://github.com/gnosis/safe-contracts/blob/v0.1.0/contracts/GnosisSafe.sol#L139
+
+https://github.com/gnosis/safe-contracts/blob/v0.1.0/contracts/base/OwnerManager.sol#L62
+https://github.com/gnosis/safe-contracts/blob/v0.1.0/contracts/base/OwnerManager.sol#L79
+https://github.com/gnosis/safe-contracts/blob/v0.1.0/contracts/base/OwnerManager.sol#L85
+
+The following contract invariants are needed to rule out the possibility of overflow:
+- `nonce` is small enough to avoid overflow.
+- `threshold` is small enough to avoid overflow.
+- `ownerCount >= 1` is small enough to avoid overflow.
+
+In the current GnosisSafe contract, assuming the above invariants are practically reasonable considering the resource limitation (such as gas), but this assessment should be repeated whenever the contract is updated.
