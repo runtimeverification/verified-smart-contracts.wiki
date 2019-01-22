@@ -235,8 +235,8 @@ https://github.com/gnosis/safe-contracts/blob/v0.1.0/contracts/base/OwnerManager
 https://github.com/gnosis/safe-contracts/blob/v0.1.0/contracts/base/OwnerManager.sol#L85
 
 The following contract invariants are needed to rule out the possibility of overflow:
-- `nonce` is small enough to avoid overflow.
-- `threshold` is small enough to avoid overflow.
-- `ownerCount >= 1` is small enough to avoid overflow.
+- `nonce` is small enough to avoid overflow in `nonce++`.
+- `threshold` is small enough to avoid overflow in `threshold * 65`.
+- `ownerCount >= 1` is small enough to avoid overflow in `ownerCount++`, `ownerCount - 1`, and `ownerCount--`.
 
 In the current GnosisSafe contract, assuming the above invariants are practically reasonable considering the resource limitation (such as gas), but this assessment should be repeated whenever the contract is updated.
