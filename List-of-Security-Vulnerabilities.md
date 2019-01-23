@@ -4,8 +4,10 @@ This page contains a comprehensive list of common smart contract security vulner
 # The list
 
 ## 1. [Re-Entrancy](https://blog.sigmaprime.io/solidity-security.html#reentrancy)
+happens when a contract A calls a malicious external contract B as part of its operation, which recursively calls A again. Consequently, a transaction that would normally be allowed to run only once, can be executed multiple times. To prevent this sort of attack, contract A must modify its internal state before calling B, in such a way as to detect and prevent re-entrancy.
 
 ## 2. [Arithmetic Over/Under Flows](https://blog.sigmaprime.io/solidity-security.html#ouflow)
+
 
 ## 3. [Unexpected Ether](https://blog.sigmaprime.io/solidity-security.html#ether)
 
