@@ -47,7 +47,10 @@ Prior to solidity `v0.4.22`, constructors were declared with the name equal to t
 Local variables within functions default to `storage` or `memory` depending on their type. Uninitialised local storage variables can point to other unexpected storage variables in the contract, leading to intentional (i.e. the developer intentionally puts them there to attack later) or unintentional vulnerabilities.
 
 ## 15. [Floating Points and Numerical Precision](https://blog.sigmaprime.io/solidity-security.html#precision)
+Solidity does not provide support for floating point numbers (at least up to `v0.5.0`). Therefore incorrect implementations at contract level may lead to errors and vulnerabilities.
 
 ## 16. [tx.origin Authentication](https://blog.sigmaprime.io/solidity-security.html#tx-origin)
+Solidity has a global variable, `tx.origin` which returns the address of the account that originally sent the call. Using this variable for authentication in smart contracts leaves the contract vulnerable to a phishing-like attack.
 
-## 17. [Constantinople gas issue](https://blog.ethereum.org/2019/01/15/security-alert-ethereum-constantinople-postponement/)
+## 17. [Constantinople gas issue](https://medium.com/chainsecurity/constantinople-enables-new-reentrancy-attack-ace4088297d9)
+The upcoming Constantinople Upgrade for the ethereum network introduces cheaper gas cost for certain `SSTORE` operations. As an unwanted side effect, this enables reentrancy attacks when using `address.transfer(...)` or `address.send(...)` in Solidity smart contracts. The issue is only present in contracts which do not have any explicit protection against reentrancy and rely on gas limit of aforementioned functions to limit usability of reentrant calls.
