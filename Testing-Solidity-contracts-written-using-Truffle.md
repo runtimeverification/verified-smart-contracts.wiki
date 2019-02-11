@@ -1,4 +1,4 @@
-# Truffle Framework for developing and executing Solidity unit tests
+# Truffle Framework for developing and executing Solidity tests
 
 Using KEVM and kprove, you can write tests for EVM bytecode the same way you can write specifications, the only difference is that tests may contain mostly concrete variables. The bytecode will, obviously, run on the KEVM using the algorithm implemented by kprove. 
 
