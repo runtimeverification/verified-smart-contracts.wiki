@@ -72,12 +72,11 @@ Run Options
 
 ```sh
   $ ./kevm run            [--backend <backend>] <pgm>   <K args>*
-  $ ./kevm [debug|search]                       <pgm>   <K args>*
+  $ ./kevm search                               <pgm>   <K args>*
   $ ./kevm prove                                <spec>  <K args>*
 ```
 
 -   `run`&nbsp; &nbsp; &nbsp; &nbsp;Run a single EVM program
--   `debug` &nbsp; Run a single EVM program in the debugger
 -   `search` Run a program searching for all execution paths
 -   `prove` &nbsp; Attempt to prove the specification using K's RL prover
 
