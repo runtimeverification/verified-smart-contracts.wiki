@@ -1,4 +1,6 @@
-Let us consider a 'sum' program that computes the summation from 1 to n, as follows:
+We illustrate our refinement-based formal verification approach.
+
+Let us consider a `sum` program that computes the summation from 1 to n, as follows:
 
     int sum(int n) {
         int s = 0;
@@ -16,13 +18,13 @@ rule: sum(N) => loop(s: 0, i: 1, n: N)
 rule: loop(s: S, i: I, n: N) => loop(s: S + I, i: I + 1, n: N) when I <= N
 rule: loop(s: S, i: I, n: N) => return(S) when I > N
 ```
-The first transition rule corresponds to the initialization (i.e., “int s = 0; int i = 1;”); the second one corresponds to the loop; and the third one corresponds to the return statement. (Here, the indexed tuple ‘(s: S, i: I, n: N)’ represents the state of the program variables ‘s’, ‘i’, and ‘n’.) Note that this abstract model can be seen as an instantiation of the language semantics with the particular program.
+The first transition rule corresponds to the initialization (i.e., `int s = 0; int i = 1;`); the second one corresponds to the loop; and the third one corresponds to the return statement. (Here, the indexed tuple `(s: S, i: I, n: N)` represents the state of the program variables `s`, `i`, and `n`.) Note that this abstract model can be automatically derived by instantiating the language semantics with the particular program, if a formal semantics of the language is available.
 
 Then, given the abstract model, we specify the functional correctness property in the K reachability logic, as follows:
 ```
 claim: sum(N) => return(N * (N + 1) / 2) when N > 0
 ```
-This reachability claim says that ‘sum(N)’ will eventually return ‘N * (N + 1) / 2’ in all possible execution paths, when ‘N’ is positive. We verify this specification using the K reachability logic theorem prover, which requires us to provide a loop invariant.
+This reachability claim says that ‘sum(N)’ will eventually return ‘N * (N + 1) / 2’ in all possible execution paths, if ‘N’ is positive. We verify this specification using the K reachability logic theorem prover, which requires us to provide a loop invariant.
 
 Once we prove the desired property of the abstract model, we manually refine the model to a bytecode specification, by translating each rule of the abstract model into a reachability claim at the bytecode level, as follows:
 ```
@@ -44,3 +46,5 @@ where the abstraction function ‘\alpha’ is defined as follows: (here, ‘_�
 ```
 
 Putting all the results together, we finally conclude that the compiled bytecode will return “#bytes(32, N * (N + 1) / 2).”
+
+Note that the abstract model and the compiler are _not_ in the trust base, thanks to the refinement, while the K reachability logic theorem prover and the EVM semantics are.
