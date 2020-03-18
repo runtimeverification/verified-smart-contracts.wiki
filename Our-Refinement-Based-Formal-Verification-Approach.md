@@ -24,7 +24,7 @@ Then, given the abstract model, we specify the functional correctness property i
 ```
 claim: sum(N) => return(N * (N + 1) / 2) when N > 0
 ```
-This reachability claim says that ‘sum(N)’ will eventually return ‘N * (N + 1) / 2’ in all possible execution paths, if ‘N’ is positive. We verify this specification using the K reachability logic theorem prover, which requires us to provide a loop invariant.
+This reachability claim says that `sum(N)` will eventually return `N * (N + 1) / 2` in all possible execution paths, if `N` is positive. We verify this specification using the K reachability logic theorem prover, which requires us to provide a loop invariant.
 
 Once we prove the desired property of the abstract model, we manually refine the model to a bytecode specification, by translating each rule of the abstract model into a reachability claim at the bytecode level, as follows:
 ```
@@ -32,19 +32,19 @@ claim: evm(pc: BEGIN, calldata: #bytes(32, N), stack: [], ...) => evm(pc: LOOPHE
 claim: evm(pc: LOOPHEAD, stack: [S, I, N], ...) => evm(pc: LOOPHEAD, stack: [S + I, I + 1, N], ...) when I <= N
 claim: evm(pc: LOOPHEAD, stack: [S, I, N], ...) => evm(pc: END, stack: [], output: #bytes(32, S), ...) when I > N
 ```
-Here, the indexed tuple “evm(pc: Int, calldata: Bytes, stack: IntList, output: Bytes)” represents (part of) the EVM state, and ‘#bytes(SIZE, DATA)’ denotes a sequence of SIZE bytes of the two's complement representation of the DATA value. We verify this bytecode specification against the compiled bytecode using the K reachability theorem prover. Note that no loop invariant needs to be provided in this bytecode verification, since each reachability claim involves only a bounded number of execution steps (that is, especially, the second claim involves only a single iteration of the loop).
+Here, the indexed tuple `evm(pc: Int, calldata: Bytes, stack: IntList, output: Bytes)` represents (part of) the EVM state, and `#bytes(SIZE, DATA)` denotes a sequence of `SIZE` bytes of the two's complement representation of the `DATA` value. We verify this bytecode specification against the compiled bytecode using the K reachability theorem prover. Note that no loop invariant needs to be provided in this bytecode verification, since each reachability claim involves only a bounded number of execution steps (that is, especially, the second claim involves only a single iteration of the loop).
 
 Then, we manually prove the soundness of the refinement, which can be stated as follows:
 ```
 For any EVM states s1 and s2, if s1 => s2, then \alpha(s1) => \alpha(s2)
 ```
-where the abstraction function ‘\alpha’ is defined as follows: (here, ‘_’ means an arbitrary value.)
+where the abstraction function `\alpha` is defined as follows: (here, `_` means an arbitrary value.)
 ```
 \alpha(evm(pc: BEGIN, calldata: #bytes(32, N), stack: [], output: _)) = sum(N)
 \alpha(evm(pc: LOOPHEAD, calldata: _, stack: [S, I, N], output: _)) = loop(s: S, i: I, n: N)
 \alpha(evm(pc: END, calldata: _, stack: [], output: #bytes(32, S))) = return(S)
 ```
 
-Putting all the results together, we finally conclude that the compiled bytecode will return “#bytes(32, N * (N + 1) / 2).”
+Putting all the results together, we finally conclude that the compiled bytecode will return `#bytes(32, N * (N + 1) / 2)`.
 
 Note that the abstract model and the compiler are _not_ in the trust base, thanks to the refinement, while the K reachability logic theorem prover and the EVM semantics are.
