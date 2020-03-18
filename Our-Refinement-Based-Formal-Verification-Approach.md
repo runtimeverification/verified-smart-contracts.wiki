@@ -22,7 +22,9 @@ rule: sum(N) => loop(s: 0, i: 1, n: N)
 rule: loop(s: S, i: I, n: N) => loop(s: S + I, i: I + 1, n: N) when I <= N
 rule: loop(s: S, i: I, n: N) => return(S) when I > N
 ```
-The first transition rule corresponds to the initialization (i.e., `int s = 0; int i = 1;`); the second one corresponds to the loop; and the third one corresponds to the return statement. (Here, the indexed tuple `(s: S, i: I, n: N)` represents the state of the program variables `s`, `i`, and `n`.) Note that this abstract model can be automatically derived by instantiating the language semantics with the particular program, if a formal semantics of the language is available.
+The first transition rule corresponds to the initialization (i.e., `int s = 0; int i = 1;`); the second one corresponds to the loop; and the third one corresponds to the return statement. (Here, the indexed tuple `(s: S, i: I, n: N)` represents the state of the program variables `s`, `i`, and `n`.)
+
+Note that this abstract model can be also automatically derived by instantiating the language semantics with the particular program, if a formal semantics of the language is available.
 
 ##### Functional Correctness Proof
 
@@ -40,7 +42,9 @@ claim: evm(pc: BEGIN, calldata: #bytes(32, N), stack: [], ...) => evm(pc: LOOPHE
 claim: evm(pc: LOOPHEAD, stack: [S, I, N], ...) => evm(pc: LOOPHEAD, stack: [S + I, I + 1, N], ...) when I <= N
 claim: evm(pc: LOOPHEAD, stack: [S, I, N], ...) => evm(pc: END, stack: [], output: #bytes(32, S), ...) when I > N
 ```
-Here, the indexed tuple `evm(pc: Int, calldata: Bytes, stack: IntList, output: Bytes)` represents (part of) the EVM state, and `#bytes(SIZE, DATA)` denotes a sequence of `SIZE` bytes of the two's complement representation of the `DATA` value. We verify this bytecode specification against the compiled bytecode using the K reachability theorem prover. Note that no loop invariant needs to be provided in this bytecode verification, since each reachability claim involves only a bounded number of execution steps (that is, especially, the second claim involves only a single iteration of the loop).
+Here, the indexed tuple `evm(pc: Int, calldata: Bytes, stack: IntList, output: Bytes)` represents (part of) the EVM state, and `#bytes(SIZE, DATA)` denotes a sequence of `SIZE` bytes of the two's complement representation of the `DATA` value.
+
+We verify this bytecode specification against the compiled bytecode using the K reachability theorem prover. Note that no loop invariant needs to be provided in this bytecode verification, since each reachability claim involves only a bounded number of execution steps (that is, especially, the second claim involves only a single iteration of the loop).
 
 ##### Refinement Proof
 
