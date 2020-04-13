@@ -82,7 +82,7 @@ claim: evm(pc: BEGIN, calldata: #bytes(32, N), stack: [], output: _)
 which can be automatically verified by the K reachability logic theorem prover provided the following loop invariant:
 ```
 invariant: evm(pc: LOOPHEAD, calldata: #bytes(32, N), stack: [I * (I - 1) / 2, I, N], output: _)
-        => evm(pc: END,      calldata: #bytes(32, N), stack: [],                      output: #bytes(32, N * (N + 1) / 2))
+        => evm(pc: END,      calldata: #bytes(32, N), stack: [], output: #bytes(32, N * (N + 1) / 2))
            when I <= N + 1
 ```
 
