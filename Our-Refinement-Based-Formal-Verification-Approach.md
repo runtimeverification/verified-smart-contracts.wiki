@@ -32,7 +32,10 @@ Then, given the abstract model, we specify the functional correctness property i
 ```
 claim: sum(N) => return(N * (N + 1) / 2) when N > 0
 ```
-This reachability claim says that `sum(N)` will eventually return `N * (N + 1) / 2` in all possible execution paths, if `N` is positive. We verify this specification using the K reachability logic theorem prover, which requires us to provide a loop invariant.
+This reachability claim says that `sum(N)` will eventually return `N * (N + 1) / 2` in all possible execution paths, if `N` is positive. We verify this specification using the K reachability logic theorem prover, which requires us to provide the following loop invariant:
+```
+invariant: loop(s: I * (I - 1) / 2, i: I, n: N) => return(N * (N + 1) / 2) when I <= N + 1
+```
 
 ##### Refinement
 
@@ -64,3 +67,27 @@ Putting all the results together, we finally conclude that the compiled bytecode
 ##### Trust Base
 
 Note that the abstract model and the compiler are _not_ in the trust base, thanks to the refinement, while the K reachability logic theorem prover and the EVM semantics are.
+
+---
+
+##### Comparison: Direct Approach without Refinement
+
+For reference, here we provide a direct way to verify the functional correctness of the bytecode without using the refinement.
+
+The functional correctness of the bytecode can be directly specified in the K reachability logic as follows:
+```
+claim: evm(pc: BEGIN, calldata: #bytes(32, N), stack: [], output: _)
+    => evm(pc: END,   calldata: #bytes(32, N), stack: [], output: #bytes(32, N * (N + 1) / 2))
+```
+which can be automatically verified by the K reachability logic theorem prover provided the following loop invariant:
+```
+invariant: evm(pc: LOOPHEAD, calldata: #bytes(32, N), stack: [I * (I - 1) / 2, I, N], output: _)
+        => evm(pc: END,      calldata: #bytes(32, N), stack: [],                      output: #bytes(32, N * (N + 1) / 2))
+           when I <= N + 1
+```
+
+Note that the abstract model, the functional correctness proof of the abstract model, the refinement, and the refinement proof are _not_ needed at all in this direct approach. Indeed, for the `sum` program, the direct approach is much easier, but for more complicated programs and/or properties to verify, the refinement-based approach can be more efficient.
+
+----
+
+**Remark**: The loop invariants of the K reachability logic mentioned here look different from that of the Hoare logic. See the comparison between two logic proof systems in Section 4 (esp. Figure 6) of the paper ["Semantics-Based  Program  Verifiers  for  All  Languages"](https://daejunpark.github.io/oopsla16-preprint.pdf). These loop invariants can be seen as [transition invariants](https://swt.informatik.uni-freiburg.de/berit/papers/transition-invariants.pdf).
