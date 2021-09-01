@@ -35,15 +35,16 @@
 21. [Complex Modifiers](#org65a1628)
 22. [Outdated Compiler](#org150ac0a)
 23. [Use of Deprecated Solidity Functions](#org0fe4469)
-24. [Experimental Language Features](#org0e436d6)
-25. [Frontend (Off Chain) Attacks](#org3d4d9c2)
+24. [Function Selector Abuse](#function-selector-abuse)
+25. [Experimental Language Features](#org0e436d6)
+26. [Frontend (Off Chain) Attacks](#org3d4d9c2)
     1.  [Short Address Attack](#orge2bc80a)
-26. [Historic Attacks](#org94754ed)
+27. [Historic Attacks](#org94754ed)
     1.  [Constructor Names](#orgfae98d5)
     2.  [Call Depth Attack](#org7700972)
     3.  [Constantinople Reentrancy](#org1cdbac3)
     4.  [Solidity Abi Encoder v2 Bug](#orgc992c1b)
-27. [References](#orgdf00b55)
+28. [References](#orgdf00b55)
 
 This page contains a comprehensive list of common smart contract security vulnerabilities, compiled from various sources. We use it as our reference list for security audits. In this page we only include basic information. Follow the links given in each section for more information.
 
@@ -391,8 +392,7 @@ Avoid the use of deprecated solidity functions.
 
 -   [SWC Registry: Use of Deprecated Solidity Functions](https://smartcontractsecurity.github.io/SWC-registry/docs/SWC-111)
 
-
-<a id="org0e436d6"></a>
+<a id="function-selector-abuse"></a>
 
 ## Function Selector Abuse
 
@@ -408,6 +408,8 @@ The first 4 bytes `0xf31a6969`, are called the function selector, and consist of
 If a contract performs a call to an external contract, and the user can influence *any* part of the method signature (such as the function name, or its type), they can call *any* function on the external contract, simply by manipulating the string until a selector matching the desired one is found.
 
 This was behind the Poly Network hack in August 2021, where an attacker crafted messages on one chain which got processed on another chain. The contracts assumed well-behaved transactions, and the attacker managed to trick the contracts into calling privileged functions on yet other contracts. https://twitter.com/kelvinfichter/status/1425217056660721666
+
+<a id="org0e436d6"></a>
 
 ## Experimental Language Features
 
