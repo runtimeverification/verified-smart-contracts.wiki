@@ -53,12 +53,15 @@ This page contains a comprehensive list of common smart contract security vulner
 
 ## Integer Arithmetic
 
-Neither the EVM nor Solidity provide builtin error reporting for arithmetic overflow/underflow. Consequently, applications need to check for these cases themselves. Furthermore, one cannot make the (seemingly reasonable) assumption that `x != -x`, because of [this case](https://gist.github.com/endorphin/b9d78601930922aea12ed3ce6a286576).
+Neither the EVM nor Solidity (before v0.8) provide builtin error reporting for arithmetic overflow/underflow. Consequently, applications need to check for these cases themselves. Furthermore, one cannot make the (seemingly reasonable) assumption that `x != -x`, because of [this case](https://gist.github.com/endorphin/b9d78601930922aea12ed3ce6a286576).
+
+Note that since Solidity version 0.8, arithmetic operations revert on overflow and underflow. The developer can choose to bypass these checks by using the `unchecked` keyword, for example with `unchecked { x = a + b; }`
 
 -   [Consensys Best Practices: Integer Overflow and Underflow](https://consensys.github.io/smart-contract-best-practices/known_attacks/#integer-overflow-and-underflow)
 -   [DASP: Arithmetic Issues](https://www.dasp.co/#item-3)
 -   [Sigmaprime: Arithmetic Over/Under Flows](https://blog.sigmaprime.io/solidity-security.html#ouflow)
 -   [Solidity Documentation: Two's Complement / Underflows / Overflows](https://solidity.readthedocs.io/en/latest/security-considerations.html#two-s-complement-underflows-overflows)
+-   [Solidity Documentation: Checked or Unchecked Arithmetic](https://docs.soliditylang.org/en/v0.8.9/control-structures.html?highlight=unchecked#checked-or-unchecked-arithmetic)
 -   [SWC Registry: Integer Overflow and Underflow](https://smartcontractsecurity.github.io/swc-registry/docs/swc-101)
 -   [Trail of Bits: Integer Overflow](https://github.com/crytic/not-so-smart-contracts/tree/master/integer_overflow)
 
