@@ -1,56 +1,55 @@
+**Table of Contents**
 
-## Table of Contents
+- [Integer Arithmetic](#integer-arithmetic)
+- [Floating Point Arithmetic](#floating-point-arithmetic)
+- [Reentrancy](#reentrancy)
+- [Access Control](#access-control)
+    - [Default Visibility](#default-visibility)
+    - [Authentication With tx.origin](#authentication-with-txorigin)
+    - [Signature Verification](#signature-verification)
+    - [Unprotected Functions](#unprotected-functions)
+- [Code Injection via delegatecall](#code-injection-via-delegatecall)
+- [Signature Replay Attacks](#signature-replay-attacks)
+- [Unchecked External Calls](#unchecked-external-calls)
+    - [Insufficient Gas Attacks](#insufficient-gas-attacks)
+- [DOS](#dos)
+    - [Unexpected Revert](#unexpected-revert)
+    - [Block Gas Limit](#block-gas-limit)
+    - [External Calls without Gas Stipends](#external-calls-without-gas-stipends)
+    - [Offline Owner](#offline-owner)
+- [Entropy Illusion](#entropy-illusion)
+- [Privacy Illusion](#privacy-illusion)
+- [Miner Attacks](#miner-attacks)
+    - [Transaction Ordering](#transaction-ordering)
+    - [Timestamp Manipulation](#timestamp-manipulation)
+- [Unexpected Ether](#unexpected-ether)
+- [External Contract Referencing](#external-contract-referencing)
+- [Uninitialized Storage Pointers](#uninitialized-storage-pointers)
+- [Writes to Arbitrary Storage Locations](#writes-to-arbitrary-storage-locations)
+- [Incorrect Interface](#incorrect-interface)
+- [Arbitrary Jumps with Function Variables](#arbitrary-jumps-with-function-variables)
+- [Variable Shadowing](#variable-shadowing)
+- [Assert Violation](#assert-violation)
+- [Dirty Higher Order Bits](#dirty-higher-order-bits)
+- [Complex Modifiers](#complex-modifiers)
+- [Outdated Compiler](#outdated-compiler)
+- [Use of Deprecated Solidity Functions](#use-of-deprecated-solidity-functions)
+- [Function Selector Abuse](#function-selector-abuse)
+- [Experimental Language Features](#experimental-language-features)
+- [Constructor call](#constructor-call)
+- [Frontend (Off Chain) Attacks](#frontend-off-chain-attacks)
+    - [Short Address Attack](#short-address-attack)
+- [Historic Attacks](#historic-attacks)
+    - [Constructor Names](#constructor-names)
+    - [Call Depth Attack](#call-depth-attack)
+    - [Constantinople Reentrancy](#constantinople-reentrancy)
+    - [Solidity Abi Encoder v2 Bug](#solidity-abi-encoder-v2-bug)
+- [Payable Multicall](#payable-multicall)
+- [References](#references)
 
-1.  [Integer Arithmetic](#org1f185e0)
-2.  [Floating Point Arithmetic](#org70ac584)
-3.  [Reentrancy](#orgf9d54a1)
-4.  [Access Control](#org6d55064)
-    1.  [Default Visibility](#orgcffc42f)
-    2.  [Authentication With tx.origin](#org4fa2402)
-    3.  [Signature Verification](#org1da8f97)
-    4.  [Unprotected Functions](#org79b903b)
-5.  [Code Injection via delegatecall](#org31d572b)
-6.  [Signature Replay Attacks](#org9476f25)
-7.  [Unchecked External Calls](#org79dacdb)
-    1.  [Insufficient Gas Attacks](#orgfd8a738)
-8.  [DOS](#org98ab01c)
-    1.  [Unexpected Revert](#org774da42)
-    2.  [Block Gas Limit](#org6e0b7cd)
-    3.  [External Calls without Gas Stipends](#orgcd1de0d)
-    4.  [Offline Owner](#org913efb1)
-9.  [Entropy Illusion](#org52e4590)
-10. [Privacy Illusion](#org740a808)
-11. [Miner Attacks](#org4bcb8a6)
-    1.  [Transaction Ordering](#orgf4807b1)
-    2.  [Timestamp Manipulation](#orgc7639d9)
-12. [Unexpected Ether](#orgaf213d5)
-13. [External Contract Referencing](#orgc876f43)
-14. [Uninitialized Storage Pointers](#orgfaaa9d9)
-15. [Writes to Arbitrary Storage Locations](#org206eb61)
-16. [Incorrect Interface](#org9c18b09)
-17. [Arbitrary Jumps with Function Variables](#org31de46d)
-18. [Variable Shadowing](#orgbdef312)
-19. [Assert Violation](#org47d65a2)
-20. [Dirty Higher Order Bits](#org308b871)
-21. [Complex Modifiers](#org65a1628)
-22. [Outdated Compiler](#org150ac0a)
-23. [Use of Deprecated Solidity Functions](#org0fe4469)
-24. [Function Selector Abuse](#function-selector-abuse)
-25. [Experimental Language Features](#org0e436d6)
-26. [Frontend (Off Chain) Attacks](#org3d4d9c2)
-    1.  [Short Address Attack](#orge2bc80a)
-27. [Historic Attacks](#org94754ed)
-    1.  [Constructor Names](#orgfae98d5)
-    2.  [Call Depth Attack](#org7700972)
-    3.  [Constantinople Reentrancy](#org1cdbac3)
-    4.  [Solidity Abi Encoder v2 Bug](#orgc992c1b)
-28. Payable Multcall
-29. [References](#orgdf00b55)
 
 This page contains a comprehensive list of common smart contract security vulnerabilities, compiled from various sources. We use it as our reference list for security audits. In this page we only include basic information. Follow the links given in each section for more information.
 
-
-<a id="org1f185e0"></a>
 
 ## Integer Arithmetic
 
@@ -67,16 +66,12 @@ Note that since Solidity version 0.8, arithmetic operations revert on overflow a
 -   [Trail of Bits: Integer Overflow](https://github.com/crytic/not-so-smart-contracts/tree/master/integer_overflow)
 
 
-<a id="org70ac584"></a>
-
 ## Floating Point Arithmetic
 
 Fixed point numbers are not yet fully supported by solidity. User implementations may contain errors.
 
 -   [Sigmaprime: Floating Points and Precision](https://blog.sigmaprime.io/solidity-security.html#precision)
 
-
-<a id="orgf9d54a1"></a>
 
 ## Reentrancy
 
@@ -90,8 +85,6 @@ When a contract calls an external function, that external function may itself ca
 -   [Trail of Bits: Reentrancy](https://github.com/crytic/not-so-smart-contracts/tree/master/reentrancy)
 
 
-<a id="org6d55064"></a>
-
 ## Access Control
 
 There are a number of common mistakes relating to access control.
@@ -99,9 +92,7 @@ There are a number of common mistakes relating to access control.
 -   [DASP: Access Control](https://www.dasp.co/#item-2)
 
 
-<a id="orgcffc42f"></a>
-
-#### Default Visibility
+### Default Visibility
 
 The default visibility for Solidity functions is `public`. Developers may forget to specify the visibility for a function that is intended to be private, leading to possible vulnerabilities.
 
@@ -110,9 +101,7 @@ The default visibility for Solidity functions is `public`. Developers may forget
 -   [Sigmaprime: Default Visibilities](https://blog.sigmaprime.io/solidity-security.html#visibility)
 
 
-<a id="org4fa2402"></a>
-
-#### Authentication With tx.origin
+### Authentication With tx.origin
 
 Solidity has a global variable, `tx.origin`, which returns the address of the account that originally sent the call. Using this variable for authentication leaves the contract vulnerable to a phishing-like attack.
 
@@ -121,18 +110,14 @@ Solidity has a global variable, `tx.origin`, which returns the address of the ac
 -   [Solidity Documentation: tx.origin](https://solidity.readthedocs.io/en/latest/security-considerations.html#tx-origin)
 
 
-<a id="org1da8f97"></a>
-
-#### Signature Verification
+### Signature Verification
 
 If a smart contract system implements its own signature verification scheme, it may contain vulnerabilities.
 
 -   [SWC Registry: Lack of Proper Signature Verification](https://smartcontractsecurity.github.io/SWC-registry/docs/SWC-122)
 
 
-<a id="org79b903b"></a>
-
-#### Unprotected Functions
+### Unprotected Functions
 
 Contracts may implement other (more complex) forms of access control themselves. Errors in this code can lead to functions that should be private being accessible by an attacker. In particular, one should always check that any `selfdestruct` calls and ether withdrawals can only be made by those who are intented to be able to.
 
@@ -140,8 +125,6 @@ Contracts may implement other (more complex) forms of access control themselves.
 -   [SWC Registry: Unprotected Ether Withdrawal](https://smartcontractsecurity.github.io/SWC-registry/docs/SWC-105)
 -   [Trail of Bits: Unprotected Functions](https://github.com/crytic/not-so-smart-contracts/tree/master/unprotected_function)
 
-
-<a id="org31d572b"></a>
 
 ## Code Injection via delegatecall
 
@@ -151,8 +134,6 @@ Solidity allows calling external contracts via the `DELEGATECALL` opcode, which 
 -   [SWC Registry: delegatecall to Untrusted Callee](https://smartcontractsecurity.github.io/SWC-registry/docs/SWC-112)
 
 
-<a id="org9476f25"></a>
-
 ## Signature Replay Attacks
 
 If a smart contract system performs any sort of signature verification, it may be vulnerable to signature replay attacks. (Keep in mind that any signature sent to a contract via calldata will be publicly available.) Keeping track of processed signatures in storage is a simple way to prevent such attacks. Furthermore, in some cases, signatures may be malleable, i.e. an attacker may be able to modify them (so that they may be replayed) without destroying their validity.
@@ -160,8 +141,6 @@ If a smart contract system performs any sort of signature verification, it may b
 -   [SWC Registry: Missing Protection Against Signature Replay Attacks](https://smartcontractsecurity.github.io/SWC-registry/docs/SWC-121)
 -   [SWC Registry: Signature Malleability](https://smartcontractsecurity.github.io/SWC-registry/docs/SWC-117)
 
-
-<a id="org79dacdb"></a>
 
 ## Unchecked External Calls
 
@@ -173,16 +152,12 @@ In Solidity, there are multiple ways to call an external contract and send ether
 -   [SWC Registry: Unchecked Call Return Value](https://smartcontractsecurity.github.io/SWC-registry/docs/SWC-104)
 
 
-<a id="orgfd8a738"></a>
-
-#### Insufficient Gas Attacks
+### Insufficient Gas Attacks
 
 If a function makes a call to an external subroutine with `call`, an attacker may be able to cause the function to only partially execute by sending a (precise) insufficient amount of gas.
 
 -   [Consensys Best Practices: Insufficient Gas Griefing](https://consensys.github.io/smart-contract-best-practices/known_attacks/#insufficient-gas-griefing)
 
-
-<a id="org98ab01c"></a>
 
 ## DOS
 
@@ -193,9 +168,7 @@ This is a broad category of attacks where an attacker may render a contract inop
 -   [Trail of Bits: Denial of Service](https://github.com/crytic/not-so-smart-contracts/tree/master/denial_of_service)
 
 
-<a id="org774da42"></a>
-
-#### Unexpected Revert
+### Unexpected Revert
 
 An attacker may be able to exploit the fact that `transfer` (alternatively `require(addr.send(amount))`) reverts on failure to prevent a function from ever completing execution.
 
@@ -203,9 +176,7 @@ An attacker may be able to exploit the fact that `transfer` (alternatively `requ
 -   [SWC Registry: DOS with Failed Call](https://smartcontractsecurity.github.io/SWC-registry/docs/SWC-113)
 
 
-<a id="org6e0b7cd"></a>
-
-#### Block Gas Limit
+### Block Gas Limit
 
 In cases where the users of a system can manipulate how much computation (gas) is necessary for the execution of some function, it may be possible to DOS the system by causing the required gas to exceed the block gas limit. This is often the case in systems that loop over an array or mapping that can be enlarged by users at little cost.
 
@@ -214,27 +185,21 @@ In cases where the users of a system can manipulate how much computation (gas) i
 -   [Solidity Documentation: Gas Limit and Loops](https://solidity.readthedocs.io/en/latest/security-considerations.html#gas-limit-and-loops)
 
 
-<a id="orgcd1de0d"></a>
-
-#### External Calls without Gas Stipends
+### External Calls without Gas Stipends
 
 In some cases, developers may want to make a transfer and continue execution regardless of the result. One way to achieve this is with `call.value(v)()`, however this may allow the recipient to consume all the gas of the calling function, preventing execution from continuing. See example 1 here:
 
 -   [Sigmaprime: Denial of Service](https://blog.sigmaprime.io/solidity-security.html#dos)
 
 
-<a id="org913efb1"></a>
-
-#### Offline Owner
+### Offline Owner
 
 Some systems may become inoperable if the owner or some other authority goes offline / loses their private key. This should be avoided.
 
 
-<a id="org52e4590"></a>
-
 ## Entropy Illusion
 
-The EVM does not have support for uncertainty/random number generation. Contracts may try to simulate uncertainty in a way that is in fact predictable and exploitable. 
+The EVM does not have support for uncertainty/random number generation. Contracts may try to simulate uncertainty in a way that is in fact predictable and exploitable.
 
 -   [DASP: Bad Randomness](https://www.dasp.co/#item-6)
 -   [Sigmaprime: Entropy Illusion](https://blog.sigmaprime.io/solidity-security.html#entropy)
@@ -243,21 +208,15 @@ The EVM does not have support for uncertainty/random number generation. Contract
 -   [Solidity Documentation: Private Information and Randomness](https://solidity.readthedocs.io/en/latest/security-considerations.html#private-information-and-randomness)
 
 
-<a id="org740a808"></a>
-
 ## Privacy Illusion
 
 Developers may forget that everything on chain is public, and store private data in the open.
 
 
-<a id="org4bcb8a6"></a>
-
 ## Miner Attacks
 
 
-<a id="orgf4807b1"></a>
-
-#### Transaction Ordering
+### Transaction Ordering
 
 Miners can see transactions for a short time before they get included in a block, and exploit this information. They can also alter the order of transactions within a block. Users also have some influence over this process by setting gas prices. This can often pose a security risk, especially in systems where users are bidding or otherwise competing for something.
 
@@ -268,9 +227,7 @@ Miners can see transactions for a short time before they get included in a block
 -   [SWC Registry: Transaction Order Dependence](https://smartcontractsecurity.github.io/SWC-registry/docs/SWC-114)
 
 
-<a id="orgc7639d9"></a>
-
-#### Timestamp Manipulation
+### Timestamp Manipulation
 
 Many contracts use block timestamps for various purposes. Keep in mind that miners can slightly adjust them to their advantage.
 
@@ -279,8 +236,6 @@ Many contracts use block timestamps for various purposes. Keep in mind that mine
 -   [Consensys Best Practices: Timestamp Dependence](https://consensys.github.io/smart-contract-best-practices/known_attacks/#timestamp-dependence)
 -   [SWC Registry: Timestamp Dependence](https://smartcontractsecurity.github.io/SWC-registry/docs/SWC-116)
 
-
-<a id="orgaf213d5"></a>
 
 ## Unexpected Ether
 
@@ -292,8 +247,6 @@ Certain contracts behave erroneously when their account contains ether. It is al
 -   [Solidity Documentation: Sending and Receiving Ether](https://solidity.readthedocs.io/en/latest/security-considerations.html#sending-and-receiving-ether)
 
 
-<a id="orgc876f43"></a>
-
 ## External Contract Referencing
 
 When a contract delegates some of its functionality to an external contract whose address is either inaccessible or subject to change, a benign implementation may be swapped out for a malicious one.
@@ -301,17 +254,13 @@ When a contract delegates some of its functionality to an external contract whos
 -   [Sigmaprime: External Contract Referencing](https://blog.sigmaprime.io/solidity-security.html#contract-reference)
 
 
-<a id="orgfaaa9d9"></a>
-
 ## Uninitialized Storage Pointers
 
-Local variables in solidity functions default to `storage` or `memory` depending on their type. Uninitialized local storage variables can point to unexpected storage locations in the contract, leading to intentional or unintentional vulnerabilities. 
+Local variables in solidity functions default to `storage` or `memory` depending on their type. Uninitialized local storage variables can point to unexpected storage locations in the contract, leading to intentional or unintentional vulnerabilities.
 
 -   [Sigmaprime: Uninitialized Storage Pointers](https://blog.sigmaprime.io/solidity-security.html#storage)
 -   [SWC Registry: Uninitialized Storage Pointer](https://smartcontractsecurity.github.io/SWC-registry/docs/SWC-109)
 
-
-<a id="org206eb61"></a>
 
 ## Writes to Arbitrary Storage Locations
 
@@ -320,8 +269,6 @@ In general, writes to arbitrary storage locations should be avoided. This can oc
 -   [SWC Registry: Write to Arbitrary Storage Location](https://smartcontractsecurity.github.io/SWC-registry/docs/SWC-124)
 
 
-<a id="org9c18b09"></a>
-
 ## Incorrect Interface
 
 Typos or mistakes in the type signature of a function can lead to the fallback function being called instead.
@@ -329,16 +276,12 @@ Typos or mistakes in the type signature of a function can lead to the fallback f
 -   [Trail of Bits: Incorrect Interfaces](https://github.com/crytic/not-so-smart-contracts/tree/master/incorrect_interface)
 
 
-<a id="org31de46d"></a>
-
 ## Arbitrary Jumps with Function Variables
 
 If a contract uses function variables, an attacker may be able to manipulate a function variable to point to an unexpected location.
 
 -   [SWC Registry: Arbitrary Jump with Function Type Variable](https://smartcontractsecurity.github.io/SWC-registry/docs/SWC-127)
 
-
-<a id="orgbdef312"></a>
 
 ## Variable Shadowing
 
@@ -349,8 +292,6 @@ If multiple variables with the same name are declared in different scopes, there
 -   [SWC Registry: Shadowing State Variables](https://smartcontractsecurity.github.io/SWC-registry/docs/SWC-119)
 
 
-<a id="org47d65a2"></a>
-
 ## Assert Violation
 
 Properly functioning code should never violate an `assert` statement. This can occur if developers mistakenly use `assert` instead of `require`.
@@ -360,8 +301,6 @@ Properly functioning code should never violate an `assert` statement. This can o
 -   [Solidity Documentation: Error Handling](https://solidity.readthedocs.io/en/latest/control-structures.html?highlight=assert#error-handling-assert-require-revert-and-exceptions)
 
 
-<a id="org308b871"></a>
-
 ## Dirty Higher Order Bits
 
 If `keccak256(msg.data)` or some similar hash functionality is used (for example to log past calls), be aware that functions of types that don't occupy 32 bytes may be called with identical arguments but different hashes.
@@ -369,16 +308,12 @@ If `keccak256(msg.data)` or some similar hash functionality is used (for example
 -   [Solidity Documentation: Minor Details](https://solidity.readthedocs.io/en/latest/security-considerations.html#minor-details)
 
 
-<a id="org65a1628"></a>
-
 ## Complex Modifiers
 
 Use modifiers only for input validation with `require`. Modifiers should not contain any substantive logic, because that logic will be executed before any input validation done at the start of function bodies.
 
 -   [Consensys Best Practices: Use Modifiers Only for Assertions](https://consensys.github.io/smart-contract-best-practices/recommendations/#use-modifiers-only-for-assertions)
 
-
-<a id="org150ac0a"></a>
 
 ## Outdated Compiler
 
@@ -388,15 +323,11 @@ Never use a compiler version that is significantly out of date. Implementations 
 -   [SWC Registry: Floating Pragma](https://smartcontractsecurity.github.io/SWC-registry/docs/SWC-103)
 
 
-<a id="org0fe4469"></a>
-
 ## Use of Deprecated Solidity Functions
 
 Avoid the use of deprecated solidity functions.
 
 -   [SWC Registry: Use of Deprecated Solidity Functions](https://smartcontractsecurity.github.io/SWC-registry/docs/SWC-111)
-
-<a id="function-selector-abuse"></a>
 
 ## Function Selector Abuse
 
@@ -413,14 +344,10 @@ If a contract performs a call to an external contract, and the user can influenc
 
 This was behind the Poly Network hack in August 2021, where an attacker crafted messages on one chain which got processed on another chain. The contracts assumed well-behaved transactions, and the attacker managed to trick the contracts into calling privileged functions on yet other contracts. https://twitter.com/kelvinfichter/status/1425217056660721666
 
-<a id="org0e436d6"></a>
-
 ## Experimental Language Features
 
 Avoid experimental language features, as these are not properly tested and have contained [vulnerabilities](https://blog.ethereum.org/2019/03/26/solidity-optimizer-and-abiencoderv2-bug/) in the past.
 
-
-<a id="org3d4d9c2"></a>
 
 ## Constructor call
 
@@ -429,9 +356,7 @@ Avoid experimental language features, as these are not properly tested and have 
 These are possible vulnerabilities in frontends to ethereum contracts, not vulnerabilities in the contracts themselves. (Possibly out of scope.)
 
 
-<a id="orge2bc80a"></a>
-
-#### Short Address Attack
+### Short Address Attack
 
 Frontends should validate any input used to make transactions on chain.
 
@@ -439,14 +364,10 @@ Frontends should validate any input used to make transactions on chain.
 -   [DASP: Short Address Attack](https://www.dasp.co/#item-9)
 
 
-<a id="org94754ed"></a>
-
 ## Historic Attacks
 
 
-<a id="orgfae98d5"></a>
-
-#### Constructor Names
+### Constructor Names
 
 Fixed in solidity `v0.4.22`
 
@@ -455,9 +376,7 @@ Fixed in solidity `v0.4.22`
 -   [SWC Registry: Incorrect Constructor Name](https://smartcontractsecurity.github.io/SWC-registry/docs/SWC-118)
 
 
-<a id="org7700972"></a>
-
-#### Call Depth Attack
+### Call Depth Attack
 
 Fixed in [EIP 150](https://github.com/ethereum/EIPs/issues/150)
 
@@ -465,16 +384,12 @@ Fixed in [EIP 150](https://github.com/ethereum/EIPs/issues/150)
 -   [Solidity Documentation: Callstack Depth](https://solidity.readthedocs.io/en/latest/security-considerations.html#callstack-depth)
 
 
-<a id="org1cdbac3"></a>
-
-#### Constantinople Reentrancy
+### Constantinople Reentrancy
 
 -   [Consensys Best Practices: Constantinople Reentrancy Attack](https://consensys.github.io/smart-contract-best-practices/known_attacks/#constantinople-reentrancy-attack)
 
 
-<a id="orgc992c1b"></a>
-
-#### Solidity Abi Encoder v2 Bug
+### Solidity Abi Encoder v2 Bug
 
 Fixed in solidity `v0.5.7`
 
@@ -494,8 +409,6 @@ If the attacker calls `swap` 10 times in one multicall, they will get 1,000 toke
 
 -   [Uniswap v3 issue](https://github.com/Uniswap/v3-periphery/issues/52)
 
-<a id="orgdf00b55"></a>
-
 ## References
 
 -   [DASP Top 10](https://www.dasp.co/)
@@ -506,4 +419,3 @@ If the attacker calls `swap` 10 times in one multicall, they will get 1,000 toke
 -   [Solidity Documentation: Security Considerations](https://solidity.readthedocs.io/en/latest/security-considerations.html)
 -   [Ethereum Wiki: Safety](https://github.com/ethereum/wiki/wiki/Safety)
 -   [Trail of Bits Reference List](https://github.com/crytic/awesome-ethereum-security)
-
